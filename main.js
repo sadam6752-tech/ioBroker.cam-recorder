@@ -1000,7 +1000,7 @@ class CamRecorder extends utils.Adapter {
 
     /** Wakes at every full minute and runs the schedules of the cameras that are due. */
     _scheduleTick() {
-        const wait = 60_000 - (Date.now() % 60_000) + 200;
+        const untilNextMinute = 60_000 - (Date.now() % 60_000) + 200;
         this.scheduleTimer = this.setTimeout(() => {
             this.scheduleTimer = undefined;
             const now = new Date();
@@ -1014,7 +1014,7 @@ class CamRecorder extends utils.Adapter {
                 void this._makeReport().catch(err => this.log.warn(`Report: ${err.message}`));
             }
             this._scheduleTick();
-        }, wait);
+        }, untilNextMinute);
     }
 
     /**
