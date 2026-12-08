@@ -1,8 +1,21 @@
 {
     "common": {
         "name": "cam-recorder",
-        "version": "0.8.6",
+        "version": "0.9.0",
         "news": {
+            "0.9.0": {
+                "en": "Shared camera commands of the ioBroker command catalog: camera.getCameras, camera.snapshot (picture as base64 or as a file of the adapter), camera.record and camera.getClip (videos as a file of the adapter), marked in help",
+                "de": "Gemeinsame Kamera-Befehle des ioBroker-Befehlskatalogs: camera.getCameras, camera.snapshot (Bild als Base64 oder als Datei des Adapters), camera.record und camera.getClip (Videos als Datei des Adapters), in help gekennzeichnet",
+                "ru": "Общие команды камер из каталога команд ioBroker: camera.getCameras, camera.snapshot (снимок в base64 или файлом адаптера), camera.record и camera.getClip (видео файлом адаптера), отмечены в help",
+                "pt": "Comandos de câmara partilhados do catálogo de comandos do ioBroker: camera.getCameras, camera.snapshot (imagem em base64 ou como ficheiro do adaptador), camera.record e camera.getClip (vídeos como ficheiro do adaptador), marcados em help",
+                "nl": "Gedeelde cameracommando's uit de commandocatalogus van ioBroker: camera.getCameras, camera.snapshot (beeld als base64 of als bestand van de adapter), camera.record en camera.getClip (video's als bestand van de adapter), gemarkeerd in help",
+                "fr": "Commandes de caméra partagées du catalogue de commandes ioBroker : camera.getCameras, camera.snapshot (image en base64 ou en fichier de l'adaptateur), camera.record et camera.getClip (vidéos en fichier de l'adaptateur), signalées dans help",
+                "it": "Comandi condivisi per telecamere del catalogo comandi di ioBroker: camera.getCameras, camera.snapshot (immagine in base64 o come file dell'adattatore), camera.record e camera.getClip (video come file dell'adattatore), indicati in help",
+                "es": "Comandos de cámara compartidos del catálogo de comandos de ioBroker: camera.getCameras, camera.snapshot (imagen en base64 o como archivo del adaptador), camera.record y camera.getClip (vídeos como archivo del adaptador), marcados en help",
+                "pl": "Wspólne polecenia kamer z katalogu poleceń ioBroker: camera.getCameras, camera.snapshot (obraz jako base64 lub plik adaptera), camera.record i camera.getClip (wideo jako plik adaptera), oznaczone w help",
+                "uk": "Спільні команди камер із каталогу команд ioBroker: camera.getCameras, camera.snapshot (знімок у base64 або файлом адаптера), camera.record і camera.getClip (відео файлом адаптера), позначені в help",
+                "zh-cn": "ioBroker 命令目录中的通用摄像头命令：camera.getCameras、camera.snapshot（图片为 base64 或适配器文件）、camera.record 和 camera.getClip（视频为适配器文件），已在 help 中标注"
+            },
             "0.8.6": {
                 "en": "Pre-recording: a clip keeps the seconds before the event while the buffer restarts; a gif and an mp4 of the same event no longer get in each other's way",
                 "de": "Voraufnahme: ein Clip behält die Sekunden vor dem Ereignis, während der Puffer neu startet; GIF und MP4 desselben Ereignisses behindern sich nicht mehr",
@@ -80,19 +93,6 @@
                 "pl": "Harmonogram: Wysyłaj tylko przy trafieniu AI wysyła zaplanowany obraz tylko do profili, których kryterium widzi pi-agent; Tylko gdy uruchamia go tylko, gdy stan spełnia warunek",
                 "uk": "Розклад: «Надсилати лише при збігу ШІ» надсилає запланований знімок лише профілям, чий критерій побачив pi-agent; «Лише якщо» запускає його, поки стан виконує умову",
                 "zh-cn": "计划：“仅在 AI 匹配时发送”只把计划拍摄的图片发送给 pi-agent 识别到其条件的配置文件；“仅当”仅在某状态满足条件时运行"
-            },
-            "0.8.0": {
-                "en": "Schedule: the buttons Interval and Schedule on the camera cards take snapshots or clips every few minutes or at fixed times (cron) and send them; scripts and AI agents can set it through states",
-                "de": "Zeitplan: die Schaltflächen Intervall und Zeitplan auf den Kamerakarten nehmen alle paar Minuten oder zu festen Zeiten (Cron) Schnappschüsse oder Clips auf und senden sie; Skripte und KI-Agenten können ihn über Datenpunkte setzen",
-                "ru": "Расписание: кнопки «Интервал» и «Расписание» на карточках камер делают снимки или клипы каждые несколько минут или в заданное время (cron) и отправляют их; скрипты и ИИ-агенты могут задавать его через состояния",
-                "pt": "Agendamento: os botões Intervalo e Agendamento nos cartões das câmeras tiram instantâneos ou clipes a cada poucos minutos ou em horários fixos (cron) e enviam-nos; scripts e agentes de IA podem defini-lo através de estados",
-                "nl": "Planning: de knoppen Interval en Planning op de camerakaarten maken elke paar minuten of op vaste tijden (cron) momentopnamen of clips en versturen ze; scripts en AI-agenten kunnen hem via datapunten instellen",
-                "fr": "Planification : les boutons Intervalle et Planification des cartes de caméra prennent des photos ou des clips toutes les quelques minutes ou à heures fixes (cron) et les envoient ; scripts et agents IA peuvent la régler via des états",
-                "it": "Pianificazione: i pulsanti Intervallo e Pianificazione sulle schede delle telecamere scattano istantanee o clip ogni pochi minuti o a orari fissi (cron) e le inviano; script e agenti IA possono impostarla tramite stati",
-                "es": "Programación: los botones Intervalo y Programación de las tarjetas de cámara toman instantáneas o clips cada pocos minutos o a horas fijas (cron) y los envían; scripts y agentes de IA pueden ajustarla mediante estados",
-                "pl": "Harmonogram: przyciski Interwał i Harmonogram na kartach kamer co kilka minut lub o stałych godzinach (cron) robią zdjęcia lub klipy i je wysyłają; skrypty i agenci AI mogą go ustawiać przez stany",
-                "uk": "Розклад: кнопки «Інтервал» і «Розклад» на картках камер кожні кілька хвилин або у визначений час (cron) роблять знімки чи кліпи й надсилають їх; скрипти та ШІ-агенти можуть задавати його через стани",
-                "zh-cn": "计划：摄像机卡片上的“间隔”和“计划”按钮每隔几分钟或在固定时间（cron）拍摄快照或片段并发送；脚本和 AI 代理可通过状态设置"
             }
         },
         "titleLang": {

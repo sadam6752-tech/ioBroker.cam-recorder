@@ -1,5 +1,11 @@
 # Older changes
 
+### 0.8.2 (2026-11-15)
+
+- (sadam6752-tech) AI check: the new column _AI_ of the tab _Send_ lets a profile with criteria get the files only on a
+  match or wait for the check and get one message with the description; `{description}` and `{matches}` in the text.
+  The default keeps the files at once plus the extra message
+
 ### 0.8.1 (2026-11-15)
 
 - (sadam6752-tech) Schedule: _Send only on an AI match_ sends a scheduled snapshot or clip only to the profiles whose

@@ -598,7 +598,7 @@ adapter.
     ### **WORK IN PROGRESS**
 -->
 
-### **WORK IN PROGRESS**
+### 0.9.0 (2026-12-08)
 
 - (sadam6752-tech) Shared camera commands of the ioBroker command catalog: `camera.getCameras`, `camera.snapshot`
   (picture as base64 or as a file of the adapter), `camera.record` and `camera.getClip` (videos as a file of the
@@ -626,12 +626,6 @@ adapter.
 
 - (sadam6752-tech) AI check: a daily report (_Report_), written by pi-agent from what its checks saw since the last
   one, sent through chosen profiles; state `report.send` and command `report`
-
-### 0.8.2 (2026-11-15)
-
-- (sadam6752-tech) AI check: the new column _AI_ of the tab _Send_ lets a profile with criteria get the files only on a
-  match or wait for the check and get one message with the description; `{description}` and `{matches}` in the text.
-  The default keeps the files at once plus the extra message
 
 Older changes are in [CHANGELOG_OLD.md](CHANGELOG_OLD.md).
 
