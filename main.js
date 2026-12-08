@@ -67,6 +67,7 @@ const {
     matchText,
 } = require('./lib/agent-check');
 const { helpAnswer } = require('./lib/help');
+const { StandardCommands, isStandardCommand } = require('./lib/standard');
 const { CameraDeviceManagement } = require('./lib/device-manager');
 const { Pulses } = require('./lib/pulse');
 const { SCHEDULE_DEFAULTS, normalizeSchedule, runsAt, nextRun } = require('./lib/schedule');
@@ -259,6 +260,24 @@ class CamRecorder extends utils.Adapter {
         this._resolveReady = () => undefined;
         this.ready = new Promise(resolve => {
             this._resolveReady = resolve;
+        });
+
+        /** newest clip of each camera since the start, for camera.getClip */
+        /** @type {Map<string, RecordResult>} */
+        this.lastClips = new Map();
+        // commands of the shared catalog of ioBroker adapters, family camera (camera.snapshot …)
+        this.standard = new StandardCommands({
+            cameras: () => this.cameras,
+            take: (camera, kind, request) => this._take(camera, kind, request, []),
+            readFile: file => fs.readFile(file),
+            writeFile: (name, data) => this.writeFileAsync(this.storageId, name, data),
+            storageId: () => this.storageId,
+            maxFileBytes: MAX_COPY_BYTES,
+            online: camera => this._cameraOnline(camera),
+            room: camera => this._cameraRoom(camera),
+            lastClip: camera => this._lastClip(camera),
+            defaultDuration: () => this.settings.recordDuration,
+            warn: text => this.log.warn(text),
         });
 
         // one card per camera in the Device Manager; it answers the messages starting with "dm:"
@@ -1120,6 +1139,9 @@ class CamRecorder extends utils.Adapter {
                     ? await this.recorder.record(camera, request)
                     : await this.recorder.snapshot(camera, request);
             const prefix = kind === 'record' ? 'lastVideo' : 'lastSnapshot';
+            if (kind === 'record') {
+                this.lastClips.set(camera.id, result);
+            }
             await this.setState(`${base}.${prefix}`, result.file, true);
             await this.setState(`${base}.${prefix}Time`, result.time, true);
             await this.setState(`${base}.lastError`, '', true);
@@ -1813,8 +1835,12 @@ class CamRecorder extends utils.Adapter {
                 reply(result || { error: 'fewer than two frames are waiting' });
                 return;
             }
+            if (isStandardCommand(obj.command)) {
+                await this.standard.handle(String(obj.command), obj.message, reply);
+                return;
+            }
             if (obj.command !== 'record' && obj.command !== 'snapshot') {
-                reply({ error: `Unknown command "${obj.command}"` });
+                reply({ error: `Unknown command "${obj.command}"`, reason: 'NOT_SUPPORTED' });
                 return;
             }
             /** @type {RecordRequest & {camera?: string, profiles?: string | string[], telegram?: boolean, recipients?: string | string[]}} */
@@ -1841,6 +1867,74 @@ class CamRecorder extends utils.Adapter {
             reply(checked ? { ...result, description: checked.description } : result);
         } catch (err) {
             reply({ error: err.message });
+        }
+    }
+
+    /**
+     * @param {Camera} camera - Camera
+     * @returns {Promise<boolean | undefined>} Value of `cameras.<camera>.reachable`, undefined when unknown
+     */
+    async _cameraOnline(camera) {
+        try {
+            const state = await this.getStateAsync(`cameras.${camera.id}.reachable`);
+            return typeof state?.val === 'boolean' ? state.val : undefined;
+        } catch {
+            return undefined;
+        }
+    }
+
+    /**
+     * @param {Camera} camera - Camera
+     * @returns {Promise<string | undefined>} Name of the ioBroker room the camera (its channel or a state) belongs to
+     */
+    async _cameraRoom(camera) {
+        try {
+            const base = `${this.namespace}.cameras.${camera.id}`;
+            const rooms = await this.getForeignObjectsAsync('enum.rooms.*', 'enum');
+            for (const room of Object.values(rooms || {})) {
+                const members = room?.common?.members || [];
+                if (members.some(id => id === base || id.startsWith(`${base}.`))) {
+                    const name = room.common.name;
+                    return typeof name === 'object' ? name[this.systemLanguage] || name.en : name;
+                }
+            }
+        } catch {
+            // no room then
+        }
+        return undefined;
+    }
+
+    /**
+     * @param {Camera} camera - Camera
+     * @returns {Promise<RecordResult | null>} Newest clip since the start, else the one of `lastVideo`
+     */
+    async _lastClip(camera) {
+        const known = this.lastClips.get(camera.id);
+        if (known) {
+            return known;
+        }
+        const file = (await this.getStateAsync(`cameras.${camera.id}.lastVideo`))?.val;
+        if (typeof file !== 'string' || !file) {
+            return null;
+        }
+        const time = Number((await this.getStateAsync(`cameras.${camera.id}.lastVideoTime`))?.val) || 0;
+        try {
+            const stat = await fs.stat(file);
+            const format = path.extname(file).slice(1) === 'gif' ? 'gif' : 'mp4';
+            return {
+                file,
+                size: stat.size,
+                format,
+                duration: 0,
+                pre: 0,
+                extended: 0,
+                fromBuffer: false,
+                realDuration: null,
+                camera: camera.name,
+                time: time || stat.mtimeMs,
+            };
+        } catch {
+            return null;
         }
     }
 

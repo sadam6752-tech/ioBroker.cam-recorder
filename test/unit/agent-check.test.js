@@ -15,6 +15,7 @@ const {
 const { buildMessage } = require('../../lib/notify');
 const { normalizeSettings } = require('../../lib/config');
 const { HELP, helpAnswer } = require('../../lib/help');
+const { STANDARD_COMMANDS } = require('../../lib/standard');
 
 const settings = normalizeSettings({
     profiles: [
@@ -134,9 +135,14 @@ describe('help for AI agents', () => {
         assert.equal(answer.help, HELP);
         const main = fs.readFileSync(path.join(__dirname, '../../main.js'), 'utf8');
         const handled = [...main.matchAll(/obj\.command [!=]== '([A-Za-z]+)'/g)].map(m => m[1]);
-        assert.deepEqual([...new Set(handled)].sort(), answer.commands.map(c => c.command).sort());
+        const standard = STANDARD_COMMANDS.map(c => c.command);
+        assert.deepEqual([...new Set([...handled, ...standard])].sort(), answer.commands.map(c => c.command).sort());
         const writes = answer.commands.filter(c => c.write).map(c => c.command);
-        assert.deepEqual(writes.sort(), ['record', 'report', 'snapshot', 'timelapse']);
+        assert.deepEqual(writes.sort(), ['camera.record', 'record', 'report', 'snapshot', 'timelapse']);
+        for (const c of answer.commands.filter(c => c.command.startsWith('camera.'))) {
+            assert.equal(c.standard, c.command);
+            assert.ok(HELP.includes(`- ${c.command}`), c.command);
+        }
         const io = JSON.parse(fs.readFileSync(path.join(__dirname, '../../io-package.json'), 'utf8'));
         assert.equal(io.common.supportedMessages.help, true);
         assert.equal(io.common.messagebox, true);

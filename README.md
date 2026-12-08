@@ -538,6 +538,38 @@ check_), and the answer has `description`.
 `pre` limits the seconds before the event (at most the value set for the camera, `0` = no pre-recording for this
 clip); `duration` is always the time after the event, and the answer's `duration` is the whole clip.
 
+### Shared camera commands
+
+The adapter also answers the camera commands of the
+[shared command catalog](https://github.com/ioBroker/ioBroker.assistant/blob/main/HELP.md) of ioBroker adapters, so
+that ioBroker.assistant, AI agents and scripts can treat every camera adapter alike. They have full names, never send
+anything through the profiles and are marked with `standard` in the answer of `help`. The commands above stay as
+they are.
+
+| Command             | Message                                  | Answer                                                                   |
+| ------------------- | ---------------------------------------- | ------------------------------------------------------------------------ |
+| `camera.getCameras` | –                                        | `{ cameras: [{ id, name, room?, online? }] }`                            |
+| `camera.snapshot`   | `{ camera, width?, height?, fileName? }` | `{ data, contentType, time }`, `data` = the jpg as base64                |
+| `camera.record`     | `{ camera, seconds?, preSeconds? }`      | `{ file, contentType, seconds, time, camera }` when the mp4 clip is done |
+| `camera.getClip`    | `{ camera? }`                            | the newest clip (of the camera or of all) as with `camera.record`        |
+
+- `camera` is the id or the name, case does not matter; an exact name wins over a part of one.
+- With `fileName` the snapshot is stored as `cam-recorder.0.storage/<fileName>` and the answer is `{ file, contentType }`.
+  A messenger sends it as `iobfile://cam-recorder.0.storage/<fileName>`. `height` is ignored, the picture keeps its
+  proportions.
+- Videos are never sent as data: the clip is put into `cam-recorder.0.storage/<camera>.mp4` and `file` names it. A clip
+  of more than about 10 s answers `{ ok: true, pending: true }` at once; fetch it with `camera.getClip` when it is done.
+- Errors: `{ error, reason }` with `NOT_FOUND` or `AMBIGUOUS` (and `candidates`, the camera names), `NOT_CONNECTED`
+  (the camera is offline), `BAD_REQUEST`, `NOT_SUPPORTED` or `TOO_LARGE` (a clip above 25 MB).
+
+```js
+sendTo('cam-recorder.0', 'camera.snapshot', { camera: 'front door', fileName: 'door.jpg' }, result => {
+    if (!result.error) {
+        sendTo('telegram.0', 'send', { text: `iobfile://${result.file}` });
+    }
+});
+```
+
 ## Security notes
 
 - Camera passwords are stored encrypted in the instance object, and the camera list is not readable for other
@@ -568,6 +600,9 @@ adapter.
 
 ### **WORK IN PROGRESS**
 
+- (sadam6752-tech) Shared camera commands of the ioBroker command catalog: `camera.getCameras`, `camera.snapshot`
+  (picture as base64 or as a file of the adapter), `camera.record` and `camera.getClip` (videos as a file of the
+  adapter), marked with `standard` in `help`; the old commands are unchanged
 - (sadam6752-tech) Development: @iobroker/testing 6.3.4 for the tests with js-controller 8
 
 ### 0.8.6 (2026-11-23)
