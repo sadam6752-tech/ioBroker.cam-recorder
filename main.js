@@ -187,6 +187,10 @@ const CAMERA_STATES = [
     { id: 'description', common: { type: 'string', role: 'text', read: true, write: false, def: '' } },
     { id: 'reachable', common: { type: 'boolean', role: 'indicator.reachable', read: true, write: false } },
     {
+        id: 'unreachable',
+        common: { type: 'boolean', role: 'indicator.maintenance.unreach', read: true, write: false },
+    },
+    {
         id: 'prebuffer',
         common: {
             type: 'string',
@@ -604,6 +608,11 @@ class CamRecorder extends utils.Adapter {
                 this.log[ok ? 'info' : 'warn'](`Camera "${camera.name}" ${how}`);
             }
             await this.setState(id, ok, true);
+        }
+        // indicator.reachable is deprecated, the type detector reads indicator.maintenance.unreach (always inverted)
+        const unreachId = `cameras.${camera.id}.unreachable`;
+        if ((await this.getStateAsync(unreachId))?.val !== !ok) {
+            await this.setState(unreachId, !ok, true);
         }
     }
 

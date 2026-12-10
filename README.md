@@ -493,6 +493,7 @@ Per camera below `cam-recorder.0.cameras.<camera>`:
 | `lastError`          | Text of the last error, empty after a success   |
 | `description`        | What the AI check saw in the newest snapshot    |
 | `reachable`          | Online (see _Online or offline_)                |
+| `unreachable`        | Inverse of `reachable` (type detector)          |
 | `prebuffer`          | `off`, `starting`, `running` or `restarting`    |
 | `timelapse`          | Button: make the timelapse video now            |
 | `lastTimelapse`      | Path of the newest timelapse video              |
@@ -597,6 +598,11 @@ adapter.
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
+
+### **WORK IN PROGRESS**
+
+- (sadam6752-tech) New state `cameras.<camera>.unreachable` with the role `indicator.maintenance.unreach`
+  (the inverse of `reachable`, whose role is deprecated) for the type detector of vis and iot
 
 ### 0.9.0 (2026-12-08)
 
