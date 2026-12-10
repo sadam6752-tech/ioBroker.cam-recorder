@@ -599,7 +599,7 @@ adapter.
     ### **WORK IN PROGRESS**
 -->
 
-### **WORK IN PROGRESS**
+### 0.9.1 (2026-12-10)
 
 - (sadam6752-tech) New state `cameras.<camera>.unreachable` with the role `indicator.maintenance.unreach`
   (the inverse of `reachable`, whose role is deprecated) for the type detector of vis and iot
@@ -627,11 +627,6 @@ adapter.
 - (sadam6752-tech) Cameras: column _Online state_ and a login for UniFi Protect, so a camera behind an NVR shows
   offline when it is off (the TCP check only reached the NVR)
 - (sadam6752-tech) Devices: _Record video_ and _Snapshot_ are greyed out on the card of an offline camera
-
-### 0.8.3 (2026-11-15)
-
-- (sadam6752-tech) AI check: a daily report (_Report_), written by pi-agent from what its checks saw since the last
-  one, sent through chosen profiles; state `report.send` and command `report`
 
 Older changes are in [CHANGELOG_OLD.md](CHANGELOG_OLD.md).
 

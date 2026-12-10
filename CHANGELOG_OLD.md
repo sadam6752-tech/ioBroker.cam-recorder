@@ -1,5 +1,10 @@
 # Older changes
 
+### 0.8.3 (2026-11-15)
+
+- (sadam6752-tech) AI check: a daily report (_Report_), written by pi-agent from what its checks saw since the last
+  one, sent through chosen profiles; state `report.send` and command `report`
+
 ### 0.8.2 (2026-11-15)
 
 - (sadam6752-tech) AI check: the new column _AI_ of the tab _Send_ lets a profile with criteria get the files only on a

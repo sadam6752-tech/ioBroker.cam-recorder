@@ -1,8 +1,21 @@
 {
     "common": {
         "name": "cam-recorder",
-        "version": "0.9.0",
+        "version": "0.9.1",
         "news": {
+            "0.9.1": {
+                "en": "New state unreachable with the role indicator.maintenance.unreach (inverse of reachable) for the type detector of vis and iot",
+                "de": "Neuer Zustand unreachable mit der Rolle indicator.maintenance.unreach (Umkehrung von reachable) für den Typdetektor von vis und iot",
+                "ru": "Новое состояние unreachable с ролью indicator.maintenance.unreach (обратное к reachable) для детектора типов vis и iot",
+                "pt": "Novo estado unreachable com a função indicator.maintenance.unreach (inverso de reachable) para o detetor de tipos do vis e do iot",
+                "nl": "Nieuwe status unreachable met de rol indicator.maintenance.unreach (omgekeerde van reachable) voor de typedetector van vis en iot",
+                "fr": "Nouvel état unreachable avec le rôle indicator.maintenance.unreach (inverse de reachable) pour le détecteur de types de vis et iot",
+                "it": "Nuovo stato unreachable con il ruolo indicator.maintenance.unreach (inverso di reachable) per il rilevatore di tipi di vis e iot",
+                "es": "Nuevo estado unreachable con el rol indicator.maintenance.unreach (inverso de reachable) para el detector de tipos de vis e iot",
+                "pl": "Nowy stan unreachable z rolą indicator.maintenance.unreach (odwrotność reachable) dla detektora typów vis i iot",
+                "uk": "Новий стан unreachable з роллю indicator.maintenance.unreach (обернений до reachable) для детектора типів vis та iot",
+                "zh-cn": "新状态 unreachable，角色为 indicator.maintenance.unreach（reachable 的反值），供 vis 和 iot 的类型检测器使用"
+            },
             "0.9.0": {
                 "en": "Shared camera commands of the ioBroker command catalog: camera.getCameras, camera.snapshot (picture as base64 or as a file of the adapter), camera.record and camera.getClip (videos as a file of the adapter), marked in help",
                 "de": "Gemeinsame Kamera-Befehle des ioBroker-Befehlskatalogs: camera.getCameras, camera.snapshot (Bild als Base64 oder als Datei des Adapters), camera.record und camera.getClip (Videos als Datei des Adapters), in help gekennzeichnet",
@@ -80,19 +93,6 @@
                 "pl": "Sprawdzanie AI: nowa kolumna AI na karcie Wysyłanie pozwala profilowi z kryteriami otrzymywać pliki tylko przy trafieniu albo czekać na sprawdzenie i dostać jedną wiadomość z opisem; {description} i {matches} w tekście",
                 "uk": "Перевірка ШІ: новий стовпець «ШІ» на вкладці «Надсилання» дозволяє профілю з критеріями отримувати файли лише при збігу або чекати перевірки й отримувати одне повідомлення з описом; {description} і {matches} у тексті",
                 "zh-cn": "AI 检查：发送选项卡中的新列 AI 让带条件的配置文件只在匹配时接收文件，或等待检查后接收一条带描述的消息；文本中可用 {description} 和 {matches}"
-            },
-            "0.8.1": {
-                "en": "Schedule: Send only on an AI match sends a scheduled picture only to profiles whose criterion pi-agent sees; Only if runs it only while a state meets a condition",
-                "de": "Zeitplan: Nur bei KI-Treffer senden schickt ein geplantes Bild nur an Profile, deren Kriterium pi-agent erkennt; Nur wenn führt ihn nur aus, solange ein Datenpunkt eine Bedingung erfüllt",
-                "ru": "Расписание: «Отправлять только при совпадении ИИ» отправляет плановый снимок только профилям, чей критерий увидел pi-agent; «Только если» запускает его, лишь пока состояние выполняет условие",
-                "pt": "Agendamento: Enviar só com correspondência da IA envia uma imagem agendada só aos perfis cujo critério o pi-agent vê; Só se executa-o apenas enquanto um estado cumpre uma condição",
-                "nl": "Planning: Alleen bij AI-treffer sturen stuurt een gepland beeld alleen naar profielen waarvan pi-agent het criterium ziet; Alleen als voert hem alleen uit zolang een datapunt aan een voorwaarde voldoet",
-                "fr": "Planification : Envoyer seulement si l'IA trouve n'envoie une image planifiée qu'aux profils dont pi-agent voit le critère ; Seulement si ne l'exécute que tant qu'un état remplit une condition",
-                "it": "Pianificazione: Invia solo con riscontro IA invia un'immagine pianificata solo ai profili il cui criterio pi-agent vede; Solo se la esegue solo finché uno stato soddisfa una condizione",
-                "es": "Programación: Enviar solo con coincidencia de IA envía una imagen programada solo a los perfiles cuyo criterio ve pi-agent; Solo si la ejecuta solo mientras un estado cumple una condición",
-                "pl": "Harmonogram: Wysyłaj tylko przy trafieniu AI wysyła zaplanowany obraz tylko do profili, których kryterium widzi pi-agent; Tylko gdy uruchamia go tylko, gdy stan spełnia warunek",
-                "uk": "Розклад: «Надсилати лише при збігу ШІ» надсилає запланований знімок лише профілям, чий критерій побачив pi-agent; «Лише якщо» запускає його, поки стан виконує умову",
-                "zh-cn": "计划：“仅在 AI 匹配时发送”只把计划拍摄的图片发送给 pi-agent 识别到其条件的配置文件；“仅当”仅在某状态满足条件时运行"
             }
         },
         "titleLang": {
@@ -121,19 +121,8 @@
             "uk": "Записує короткі відеокліпи (mp4, gif) і знімки з камер RTSP за допомогою ffmpeg у комплекті",
             "zh-cn": "使用捆绑的 ffmpeg 录制来自 RTSP 摄像机的短视频剪辑（mp4、gif）和快照"
         },
-        "authors": [
-            "sadam6752-tech <sadam6752@gmail.com>"
-        ],
-        "keywords": [
-            "camera",
-            "rtsp",
-            "ffmpeg",
-            "video",
-            "doorbell",
-            "recording",
-            "snapshot",
-            "telegram"
-        ],
+        "authors": ["sadam6752-tech <sadam6752@gmail.com>"],
+        "keywords": ["camera", "rtsp", "ffmpeg", "video", "doorbell", "recording", "snapshot", "telegram"],
         "licenseInformation": {
             "type": "free",
             "license": "MIT"
@@ -338,13 +327,6 @@
             "native": {}
         }
     ],
-    "protectedNative": [
-        "cameras",
-        "remotePassword",
-        "unifiPassword"
-    ],
-    "encryptedNative": [
-        "remotePassword",
-        "unifiPassword"
-    ]
+    "protectedNative": ["cameras", "remotePassword", "unifiPassword"],
+    "encryptedNative": ["remotePassword", "unifiPassword"]
 }
